@@ -1,6 +1,7 @@
 const state = {
   mode: 'music',
-  holdMs: 250, // music fades out this long after the last key
+  holdMs: 250, // music mode: song fades out this long after the last key
+  resumeMs: 1200, // idle mode: song comes back this long after the last key
   count: 0,
   ctx: null,
   musicBuffer: null,
@@ -11,7 +12,7 @@ const state = {
   musicGain: null,
   playStartedAt: 0,
   playStartOffset: 0,
-  stopTimer: null,
+  musicTimer: null,
   frame: null,
   fxBuffers: {}
 };
@@ -33,9 +34,11 @@ const statusBadge = document.getElementById('statusBadge');
 const progressFill = document.getElementById('progressFill');
 const panels = {
   music: document.getElementById('musicPanel'),
+  idle: document.getElementById('musicPanel'),
   fx: document.getElementById('fxPanel'),
   off: document.getElementById('offPanel')
 };
+const musicMeta = document.getElementById('musicMeta');
 const permissionNotice = document.getElementById('permissionNotice');
 const permissionTitle = document.getElementById('permissionTitle');
 const permissionText = document.getElementById('permissionText');
@@ -84,18 +87,25 @@ function formatTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 }
 
+const usesMusic = mode => mode === 'music' || mode === 'idle';
+
 function setMode(mode) {
   state.mode = mode;
-  if (mode !== 'music') stopMusic();
+  stopMusic();
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-  Object.entries(panels).forEach(([name, el]) => { el.hidden = name !== mode; });
+  Object.values(panels).forEach(el => { el.hidden = el !== panels[mode]; });
   nowLine.textContent = mode === 'off' ? 'Silent' : 'Waiting';
   modeHint.textContent = {
     music: 'Typing plays the song. Stop typing and it stops.',
+    idle: 'The song plays while you rest. Start typing and it pauses.',
     fx: 'Every key gets a sound effect.',
     off: 'Typing stays silent.'
   }[mode];
+  musicMeta.textContent = mode === 'idle'
+    ? `resumes ${state.resumeMs / 1000}s after you stop`
+    : `stops ${state.holdMs}ms after you do`;
   window.keyJam.modeChanged(mode);
+  if (mode === 'idle') startMusic();
 }
 
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -217,8 +227,8 @@ function drawProgress() {
 }
 
 function stopMusic() {
-  clearTimeout(state.stopTimer);
-  state.stopTimer = null;
+  clearTimeout(state.musicTimer);
+  state.musicTimer = null;
   if (!state.musicSource) return;
   const ctx = audioContext();
   const t = ctx.currentTime;
@@ -229,12 +239,15 @@ function stopMusic() {
   state.musicSource = null;
   state.musicGain = null;
   cancelAnimationFrame(state.frame);
-  if (state.mode === 'music') nowLine.textContent = 'Paused';
+  if (usesMusic(state.mode)) nowLine.textContent = 'Paused';
 }
 
-async function playMusic() {
+async function startMusic() {
+  const mode = state.mode;
   const buffer = await ensureMusic();
-  if (!buffer || state.mode !== 'music') return;
+  if (!buffer || state.mode !== mode || !usesMusic(mode)) return;
+  // Idle mode: don't start if a key came in while the song was loading.
+  if (mode === 'idle' && state.musicTimer) return;
   const ctx = audioContext();
   if (ctx.state === 'suspended') await ctx.resume().catch(() => {});
 
@@ -255,9 +268,19 @@ async function playMusic() {
     state.frame = requestAnimationFrame(drawProgress);
     nowLine.textContent = 'Playing';
   }
+}
 
-  clearTimeout(state.stopTimer);
-  state.stopTimer = setTimeout(stopMusic, state.holdMs);
+// Music mode: each key keeps the song going; a pause stops it.
+function onMusicKey() {
+  startMusic();
+  clearTimeout(state.musicTimer);
+  state.musicTimer = setTimeout(stopMusic, state.holdMs);
+}
+
+// Idle mode: each key pauses the song; a pause brings it back.
+function onIdleKey() {
+  stopMusic();
+  state.musicTimer = setTimeout(() => { state.musicTimer = null; startMusic(); }, state.resumeMs);
 }
 
 // uiohook keycodes are PC scan codes (set 1).
@@ -283,7 +306,8 @@ window.keyJam.onGlobalKeydown(async event => {
   flash(lastKey);
   eventCount.textContent = `${state.count} hit${state.count === 1 ? '' : 's'}`;
   if (state.mode === 'fx') playFx(event.keycode);
-  if (state.mode === 'music') playMusic();
+  if (state.mode === 'music') onMusicKey();
+  if (state.mode === 'idle') onIdleKey();
 });
 
 function showKeyboardStatus(status) {

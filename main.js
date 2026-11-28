@@ -6,7 +6,7 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 const ACCESSIBILITY_SETTINGS_URL = 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility';
 const WIN_WIDTH = 320;
-const MODES = [['music', 'Music'], ['fx', 'FX'], ['off', 'Off']];
+const MODES = [['music', 'Music'], ['idle', 'Idle'], ['fx', 'FX'], ['off', 'Off']];
 
 let win;
 let tray;

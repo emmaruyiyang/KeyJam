@@ -9,7 +9,7 @@ A tiny standalone macOS/desktop experiment that turns ordinary typing into sound
 KeyJam lives in the menu bar (keycap-with-a-note icon) and has no Dock icon.
 
 - **Click** the icon to show or hide the small panel in the top-right corner of the screen.
-- **Right-click** it to switch between Music / FX / Off or quit.
+- **Right-click** it to switch between Music / Idle / FX / Off or quit.
 - In the panel, **Esc** or **✕** hides it. KeyJam keeps listening while hidden.
 
 ## Modes
@@ -24,6 +24,9 @@ The FX samples in `assets/sounds/` come from [CodeDuck](https://github.com/emmar
 
 ### 2. BAD Remix
 Typing plays ATEEZ “BAD” from 0:25 to 3:13.9 of the MV, with the quiet break at 2:26.6–2:40.4 cut out (~2:35, `assets/music/bad.mp3`), looping at the end. The song keeps going from where it left off while you type and fades out when you pause longer than **Stop after** (100–2000 ms, default 250 ms). Start typing again and it resumes from the same spot.
+
+### 3. Idle mode
+The reverse of BAD Remix: the song plays while you're not typing and pauses the moment you press a key. It resumes from the same spot about 1.2 s after your last keystroke.
 
 ## Run (development)
 

@@ -48,7 +48,8 @@
     }
     button:hover { border-color: var(--text); }
     button.active, button.solid { background: var(--text); color: #000; border-color: var(--text); }
-    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .modes button { padding: 8px 2px; letter-spacing: .08em; }
 
     .notice { border-color: var(--text); }
     .notice b { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
@@ -103,6 +104,7 @@
     <section class="card">
       <div class="modes">
         <button data-mode="music" class="active">Music</button>
+        <button data-mode="idle">Idle</button>
         <button data-mode="fx">FX</button>
         <button data-mode="off">Off</button>
       </div>
@@ -112,7 +114,7 @@
     <section class="card">
       <div id="musicPanel">
         <div class="track-name">BAD — ATEEZ</div>
-        <div class="track-meta"><span id="audioStatus">Loading…</span> · stops 250ms after you do</div>
+        <div class="track-meta"><span id="audioStatus">Loading…</span> · <span id="musicMeta">stops 250ms after you do</span></div>
         <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
       </div>
       <div id="fxPanel" class="legend" hidden>
