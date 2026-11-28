@@ -10,6 +10,10 @@ contextBridge.exposeInMainWorld('keyJam', {
   onSetMode(callback) {
     ipcRenderer.on('set-mode', (_event, mode) => callback(mode));
   },
+  onSetTheme(callback) {
+    ipcRenderer.on('set-theme', (_event, theme) => callback(theme));
+  },
+  themeChanged: theme => ipcRenderer.send('theme-changed', theme),
   getKeyboardStatus: () => ipcRenderer.invoke('get-keyboard-status'),
   openAccessibilitySettings: () => ipcRenderer.invoke('open-accessibility-settings'),
   relaunch: () => ipcRenderer.invoke('relaunch'),

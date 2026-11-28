@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain, systemPreferences, shell, Tray, Menu, nativeImage, screen } = require('electron');
+
 const path = require('path');
 const { uIOhook } = require('uiohook-napi');
 
@@ -12,6 +13,7 @@ let win;
 let tray;
 let quitting = false;
 let currentMode = 'music';
+let currentTheme = 'black';
 let started = false;
 let permissionTimer = null;
 // 'listening' | 'needs-permission' | 'needs-restart'
@@ -32,7 +34,9 @@ function createWindow() {
     fullscreenable: false,
     skipTaskbar: true,
     title: 'KeyJam',
-    backgroundColor: '#000000',
+    // Transparent so the white theme can be see-through; the black theme paints its own opaque background.
+    transparent: true,
+    backgroundColor: '#00000000',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -88,6 +92,13 @@ function buildTrayMenu() {
       type: 'radio',
       checked: currentMode === mode,
       click: () => win.webContents.send('set-mode', mode)
+    })),
+    { type: 'separator' },
+    ...[['black', 'Black Theme'], ['white', 'White Theme']].map(([theme, label]) => ({
+      label,
+      type: 'radio',
+      checked: currentTheme === theme,
+      click: () => win.webContents.send('set-theme', theme)
     })),
     { type: 'separator' },
     { label: 'Quit KeyJam', click: () => app.quit() }
@@ -162,6 +173,7 @@ ipcMain.handle('get-keyboard-status', () => keyboardStatus);
 ipcMain.handle('open-accessibility-settings', () => shell.openExternal(ACCESSIBILITY_SETTINGS_URL));
 ipcMain.handle('relaunch', () => { app.relaunch(); app.exit(0); });
 ipcMain.on('mode-changed', (_event, mode) => { currentMode = mode; });
+ipcMain.on('theme-changed', (_event, theme) => { currentTheme = theme; });
 ipcMain.on('content-height', (_event, height) => {
   if (!win || win.isDestroyed()) return;
   win.setContentSize(WIN_WIDTH, Math.ceil(height));

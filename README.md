@@ -11,6 +11,7 @@ KeyJam lives in the menu bar (keycap-with-a-note icon) and has no Dock icon.
 - **Click** the icon to show or hide the small panel in the top-right corner of the screen.
 - **Right-click** it to switch between Music / Idle / FX / Off or quit.
 - In the panel, **Esc** or **✕** hides it. KeyJam keeps listening while hidden.
+- Two looks: **Black** (opaque, minimal) and **White** (40% see-through white). Switch with the button next to **Quit** or from the right-click menu; KeyJam remembers your choice.
 
 ## Modes
 
@@ -45,7 +46,7 @@ Global key capture (`uiohook-napi`) needs Accessibility access. In development m
 npm run dist
 ```
 
-Outputs `release/KeyJam-mac.dmg` for Apple Silicon Macs only (~97 MB; Intel Macs aren't supported). The app is ad-hoc signed and **not notarized**, which is fine for a small pilot but means macOS will warn on first open.
+The app icon comes from `build/icon.png` (rendered from `build/icon.svg`). Outputs `release/KeyJam-mac.dmg` for Apple Silicon Macs only (~97 MB; Intel Macs aren't supported). The app is ad-hoc signed and **not notarized**, which is fine for a small pilot but means macOS will warn on first open.
 
 ## Installing the pilot build (for testers)
 

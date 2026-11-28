@@ -334,6 +334,20 @@ document.getElementById('quitApp').addEventListener('click', () => window.keyJam
 document.addEventListener('keydown', event => { if (event.key === 'Escape') window.keyJam.hideWindow(); });
 window.keyJam.onSetMode(setMode);
 
+// Two looks: 'black' (opaque minimal) and 'white' (frosted glass).
+const themeToggle = document.getElementById('themeToggle');
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = theme === 'white' ? 'Black' : 'White';
+  try { localStorage.setItem('keyjam-theme', theme); } catch (_) {}
+  window.keyJam.themeChanged(theme);
+}
+themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'white' ? 'black' : 'white'));
+window.keyJam.onSetTheme(setTheme);
+let savedTheme = 'black';
+try { savedTheme = localStorage.getItem('keyjam-theme') || 'black'; } catch (_) {}
+setTheme(savedTheme);
+
 // The window is sized to fit its content, which changes with mode and the permission notice.
 new ResizeObserver(() => window.keyJam.setContentHeight(document.getElementById('root').offsetHeight))
   .observe(document.getElementById('root'));

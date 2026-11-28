@@ -1,7 +1,11 @@
 node_modules/
 .DS_Store
 *.log
-# release/
+# release/: only the DMG is committed
+release/mac-arm64/
+release/.icon-icns/
+release/*.blockmap
+release/*.yml
 dist/
 
 # Source video and extracted song clip: commercial music, keep out of the public repo
