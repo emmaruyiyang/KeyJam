@@ -54,6 +54,7 @@
     .mode { border: 1px solid var(--line); padding: 12px; }
     .mode b { display: block; letter-spacing: .14em; margin-bottom: 4px; }
     .mode span { color: var(--muted); font-size: 13px; }
+    .mode-note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
 
     .note { background: var(--soft); border-color: var(--soft); color: var(--muted); font-size: 13px; }
     .note p { margin: 0 0 8px; }
@@ -68,7 +69,7 @@
     <section class="card">
       <header>
         <h1>KEYJAM</h1>
-        <span class="badge">v0 · Pilot</span>
+        <span class="badge">v0.2 · Pilot</span>
       </header>
       <p class="lede">Your keyboard is now an instrument. Type anywhere and music plays. Stop, and it stops.</p>
       <a class="download" href="https://github.com/emmaruyiyang/KeyJam/releases/latest/download/KeyJam-mac.dmg">Download for Mac</a>
@@ -84,14 +85,18 @@
         <li><span>Turn on KeyJam in <em>Privacy &amp; Security → Accessibility</em>.</span></li>
         <li><span>Click the KeyJam icon in the menu bar and start typing.</span></li>
       </ol>
+      <p class="mode-note">Updating from an earlier build? Quit the old KeyJam, replace it in Applications, then remove the old KeyJam from the Accessibility list and turn the new one on.</p>
     </section>
 
     <section class="card">
       <div class="label">Modes</div>
       <div class="modes">
         <div class="mode"><b>MUSIC</b><span>The song plays while you type.</span></div>
+        <div class="mode"><b>IDLE</b><span>The song plays while you rest. Typing pauses it.</span></div>
         <div class="mode"><b>FX</b><span>A sound effect for every key.</span></div>
+        <div class="mode"><b>OFF</b><span>Silent. KeyJam just sits in the menu bar.</span></div>
       </div>
+      <p class="mode-note">Two looks for the panel: Black, or see-through White.</p>
     </section>
 
     <section class="card note">
